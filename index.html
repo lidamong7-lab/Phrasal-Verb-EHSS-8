@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtterLEE - Phrasal Verbs Practice</title>
+    <style>
+        :root {
+            --primary: #FF8B94;
+            --primary-light: #FFB3BA;
+            --secondary: #BFFCC6;
+            --accent: #FFC6FF;
+            --bg-soft: #EAFFFF;
+            --text-dark: #4A4A4A;
+            --white: #FFFFFF;
+            --correct: #85E3B3;
+            --incorrect: #FF9AA2;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-soft) 0%, var(--accent) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--white);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 24px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+            padding: 40px;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cute Title and Typography */
+        h1.app-title {
+            font-size: 3rem;
+            color: #FF6B8B;
+            text-shadow: 2px 2px 0px #FFF3F5, 4px 4px 0px rgba(0,0,0,0.05);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-weight: bold;
+            color: #7A7A7A;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .welcome-art {
+            font-size: 5rem;
+            text-align: center;
+            margin: 20px 0;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* Buttons & Forms */
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(255,139,148,0.4);
+            display: inline-block;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255,139,148,0.6);
+            background: #FF717B;
+        }
+
+        .btn-secondary {
+            background: #9b5de5;
+            box-shadow: 0 5px 15px rgba(155,93,229,0.4);
+        }
+        .btn-secondary:hover {
+            background: #8338ec;
+            box-shadow: 0 7px 20px rgba(155,93,229,0.6);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--primary-light);
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        /* Lecture Slides System */
+        .slide-content {
+            background: #FFF9FA;
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 20px;
+        }
+
+        .slide-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #FFE3E5;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-light);
+        }
+
+        /* Hub Layout */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        /* Exercise Design */
+        .ex-box {
+            background: #F8F9FA;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #EAEAEA;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .option-btn {
+            background: var(--white);
+            border: 2px solid #E2E8F0;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: var(--FFF9FA);
+            font-weight: 600;
+        }
+
+        .passage-text {
+            line-height: 1.8;
+            background: #FAF8FF;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px dashed #9b5de5;
+            margin-bottom: 20px;
+        }
+
+        .passage-input {
+            width: 120px;
+            padding: 4px 8px;
+            border: 2px solid #D6BBFC;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            text-align: center;
+            margin: 0 4px;
+        }
+
+        /* Evaluation Animations */
+        .otter-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .otter-emoji {
+            font-size: 6rem;
+            display: inline-block;
+        }
+
+        .otter-dance { animation: dance 0.6s infinite alternate ease-in-out; }
+        .otter-think { animation: think 2s infinite alternate ease-in-out; }
+        .otter-cry { animation: cry 0.5s infinite alternate ease-in-out; }
+
+        @keyframes dance {
+            from { transform: scale(1) rotate(-10deg); }
+            to { transform: scale(1.1) rotate(10deg); }
+        }
+        @keyframes think {
+            0%, 100% { transform: scale(1) translateX(0); }
+            50% { transform: scale(0.95) translateX(-5px) rotate(-5deg); }
+        }
+        @keyframes cry {
+            from { transform: translateY(0); }
+            to { transform: translateY(8px); }
+        }
+
+        /* Print formatting stylesheet rules */
+        @media print {
+            body { background: white; color: black; padding: 0; }
+            .container { display: none !important; }
+            #printSection { display: block !important; }
+            .print-item { page-break-inside: avoid; margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+            .correct-ans { color: green; font-weight: bold; }
+        }
+
+        #printSection { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. WELCOME SCREEN -->
+    <div id="welcomeView" class="container active" style="text-align: center;">
+        <h1 class="app-title">OtterLEE</h1>
+        <p class="subtitle">by Lida MONG</p>
+        <div class="welcome-art">🦦✨</div>
+        <p style="font-size: 1.2rem; margin-bottom: 25px;">Welcome to your cute companion for mastering English phrasal verbs!</p>
+        <button class="btn" onclick="switchView('studentView')">Start Learning!</button>
+    </div>
+
+    <!-- 2. STUDENT INFO -->
+    <div id="studentView" class="container">
+        <h2 style="margin-bottom: 20px; text-align: center;">🎒 Student Registration</h2>
+        <div class="form-group">
+            <label for="studentName">Enter Your Name:</label>
+            <input type="text" id="studentName" placeholder="e.g. Sokha Rith">
+        </div>
+        <div class="form-group">
+            <label for="studentClass">Enter Your Class / Level:</label>
+            <input type="text" id="studentClass" placeholder="e.g. Pre-Intermediate A">
+        </div>
+        <div style="text-align: center;">
+            <button class="btn" onclick="saveStudentInfo()">Let's Go! 🚀</button>
+        </div>
+    </div>
+
+    <!-- HUB SCREEN -->
+    <div id="hubView" class="container">
+        <h2 id="hubWelcome" style="text-align: center; margin-bottom: 10px;">Hello, Scholar!</h2>
+        <p style="text-align: center; margin-bottom: 20px;">Choose a study slide path or jump straight into testing modules!</p>
+        
+        <div class="hub-grid">
+            <button class="btn btn-secondary" onclick="switchView('lectureView')">📖 Study Lecture Slides</button>
+            <hr style="border: 0; border-top: 1px dashed var(--primary-light); margin: 10px 0;">
+            <button class="btn" onclick="startModule(1)">🎯 System 1: MCQs & Short Answers (20 Qs)</button>
+            <button class="btn" onclick="startModule(2)">✍️ System 2: Sentence Completion (10 Qs)</button>
+            <button class="btn" onclick="startModule(3)">📝 System 3: Passage Completion (10 Qs)</button>
+        </div>
+    </div>
+
+    <!-- 3. LECTURE SLIDES -->
+    <div id="lectureView" class="container">
+        <h2 style="color: var(--primary); margin-bottom: 15px;">📖 Phrasal Verbs Lecture</h2>
+        <div id="slideContainer">
+            <!-- Dynamic slide injection -->
+            <div id="slideContent" class="slide-content"></div>
+        </div>
+        <div class="slide-nav">
+            <button class="btn" style="background:#aaa; box-shadow:none;" id="prevSlideBtn" onclick="changeSlide(-1)">Previous</button>
+            <span id="slideIndicator" style="font-weight: bold;">1 / 3</span>
+            <button class="btn" id="nextSlideBtn" onclick="changeSlide(1)">Next</button>
+        </div>
+        <center><button class="btn btn-secondary" style="margin-top: 20px;" onclick="switchView('hubView')">Back to Hub 🏠</button></center>
+    </div>
+
+    <!-- PRACTICE MODULE CONTAINER -->
+    <div id="practiceView" class="container">
+        <h2 id="moduleTitle" style="margin-bottom: 20px; color: #9b5de5;">Practice System</h2>
+        <div id="questionsContainer"></div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" onclick="submitPractice()">Submit Answers ✔️</button>
+        </div>
+    </div>
+
+    <!-- 5. CREATIVE OTTER RESULTS EVALUATION -->
+    <div id="resultView" class="container" style="text-align: center;">
+        <h2 style="margin-bottom: 10px;">📊 Your Evaluation Summary</h2>
+        <p id="resultUserMeta" style="font-weight: bold; color: #666;"></p>
+        
+        <div class="otter-container">
+            <div id="otterSprite" class="otter-emoji">🦦</div>
+        </div>
+
+        <h3 id="scoreHeading" style="font-size: 1.8rem; margin: 15px 0;">Score: 0/0</h3>
+        <p id="otterPraise" style="font-size: 1.1rem; margin-bottom: 25px; font-style: italic; padding: 0 20px;"></p>
+        
+        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="switchView('hubView')">Try Another Exercise 🏠</button>
+            <button class="btn" style="background: #4caf50; box-shadow: 0 5px 15px rgba(76,175,80,0.4);" onclick="printResults()">Print Answer Key 🖨️</button>
+        </div>
+    </div>
+
+    <!-- SEPARATE PRINT ONLY LAYOUT CONTAINER -->
+    <div id="printSection">
+        <h1 style="text-align: center;">OtterLEE Practice Answer Key</h1>
+        <p style="text-align: center; margin-bottom: 30px;">Curated by Lida MONG | Phrasal Verbs Complete Evaluation Bundle</p>
+        <div id="printContent"></div>
+    </div>
+
+    <script>
+        // Global State Engine Object
+        let currentUser = { name: "Student", class: "Pre-Intermediate" };
+        let currentSlideIdx = 0;
+        let activeModule = 0;
+        let userSelectedAnswers = {}; 
+        let activeQuestionsData = [];
+
+        // Data Repository
+        const slidesData = [
+            {
+                title: "✨ Welcome & Core Rule Set",
+                html: `<p style='font-size: 1.2rem; line-height: 1.6;'>Phrasal verbs merge a <strong>verb</strong> with a <strong>particle</strong> (preposition/adverb) to make entirely new meanings!<br><br>
+                All 9 verbs inside this bundle are <strong>separable</strong>. You can put noun objects at the end OR split the middle!<br><br>
+                ⚠️ <strong>CRITICAL RULE:</strong> If the direct object is a pronoun (<em>it, them, me, him, her, us, you</em>), it <strong>MUST</strong> go in the middle.<br>
+                🟢 <em>Turn <strong>it</strong> off.</em> (Correct)<br>
+                🔴 <em>Turn off <strong>it</strong>.</em> (Incorrect)</p>`
+            },
+            {
+                title: "📚 The 9 Target Phrasal Verbs Glossary",
+                html: `<table>
+                        <tr><th>Phrasal Verb</th><th>Meaning</th><th>Context Example</th></tr>
+                        <tr><td><strong>call back</strong></td><td>Return a phone call</td><td>I will call you back.</td></tr>
+                        <tr><td><strong>hand out</strong></td><td>Distribute items</td><td>Hand out the worksheets.</td></tr>
+                        <tr><td><strong>turn down</strong></td><td>Lower volume/heat; Refuse</td><td>Turn down the TV sound.</td></tr>
+                        <tr><td><strong>clean up</strong></td><td>Tidy up a space</td><td>Clean up this bedroom room.</td></tr>
+                        <tr><td><strong>put away</strong></td><td>Store in correct place</td><td>Put away your clean clothes.</td></tr>
+                        <tr><td><strong>turn off</strong></td><td>Deactivate a machine/light</td><td>Turn off the kitchen lights.</td></tr>
+                        <tr><td><strong>fill out</strong></td><td>Complete information fields</td><td>Fill out the application form.</td></tr>
+                        <tr><td><strong>throw out/away</strong></td><td>Discard in trash bin</td><td>Don't throw away that bottle.</td></tr>
+                        <tr><td><strong>turn up</strong></td><td>Increase volume/heat</td><td>Turn up the radio music.</td></tr>
+                       </table>`
+            },
+            {
+                title: "🔧 Grammar Structures",
+                html: `<p style='line-height: 1.6;'>Always conjugate <strong>only the main verb element</strong>. Particles never modify parameters!<br><br>
+                ➕ <strong>Affirmative:</strong> She <em>cleaned up</em> the structural kitchen yesterday.<br>
+                ➖ <strong>Negative:</strong> They <em>didn't turn off</em> the primary system units.<br>
+                ❓ <strong>Question:</strong> Did you <em>fill out</em> the registration parameters?</p>`
+            }
+        ];
+
+        // 40 Targeted custom exercises pulled directly from requested set mapping to the specified 3-button architecture
+        const repository = {
+            module1: [
+                // 10 MCQs
+                { id: 1, type: "mcq", q: "Could you please ________ the TV? I want to sleep.", options: ["turn up", "turn off", "fill out", "hand out"], ans: "turn off", exp: "You stop an active TV unit from running so you can sleep quietly." },
+                { id: 2, type: "mcq", q: "Don't ________ those old magazines. We can recycle them.", options: ["throw away", "clean up", "call back", "put away"], ans: "throw away", exp: "Magazines are discarded or placed into trash bins." },
+                { id: 3, type: "mcq", q: "The teacher asked us to ________ the worksheets to our classmates.", options: ["turn down", "fill out", "hand out", "turn up"], ans: "hand out", exp: "Distributing instructional literature parameters to a group of peers." },
+                { id: 4, type: "mcq", q: "Your bedroom is a total mess! Please ________ it ________ right now.", options: ["turn / off", "clean / up", "call / back", "fill / out"], ans: "clean / up", exp: "Tidying a messy structural domestic chamber environment." },
+                { id: 5, type: "mcq", q: "I can't hear the news. Can you ________ the volume?", options: ["turn down", "turn off", "turn up", "put away"], ans: "turn up", exp: "Increasing sound settings to enhance standard processing visibility." },
+                { id: 6, type: "mcq", q: "Before you can join the gym, you have to ________ this registration form.", options: ["fill out", "hand out", "call back", "throw out"], ans: "fill out", exp: "Completing empty info entries inside official document sheets." },
+                { id: 7, type: "mcq", q: "After playing with your toys, you must ________ them ________.", options: ["turn / up", "put / away", "hand / out", "clean / down"], ans: "put / away", exp: "Returning items back into their designated stationary storage positions." },
+                { id: 8, type: "mcq", q: "It is very hot in here. Let's ________ the heater.", options: ["turn up", "turn down", "fill out", "clean up"], ans: "turn down", exp: "Reducing thermal output values because surrounding ambient ranges are hot." },
+                { id: 9, type: "mcq", q: "Mr. Davis is busy at the moment. Can he ________ you ________ later?", options: ["call / back", "throw / away", "hand / out", "turn / down"], ans: "call / back", exp: "Returning an incoming voice communication link at a later time segment." },
+                { id: 10, type: "mcq", q: "I didn't see the text because I ________ my phone before the movie started.", options: ["turned down", "turned off", "filled out", "put away"], ans: "turned off", exp: "Past action shutting down functional power units entirely." },
+                // 10 Short Answers
+                { id: 11, type: "short", q: "I will return your phone call tomorrow. -> I will ________ you ________ tomorrow. (2 words)", ans: "call back", exp: "Split phrasal structure returning communication using the target pronoun 'you'." },
+                { id: 12, type: "short", q: "Please complete this visa form. -> Please ________ ________ this visa form. (2 words)", ans: "fill out", exp: "Standard completion entry mapping for documentation files." },
+                { id: 13, type: "short", q: "The teacher distributed the test papers to the students. -> The teacher ________ ________ the test papers. (2 words - Past Tense)", ans: "handed out", exp: "Past simple distribution deployment to students." },
+                { id: 14, type: "short", q: "Can you reduce the volume of the radio? -> Can you ________ ________ the radio? (2 words)", ans: "turn down", exp: "Action reducing acoustic sound metrics." },
+                { id: 15, type: "short", q: "Don't put that plastic bottle in the trash bin. -> Don't ________ ________ that plastic bottle. (2 words)", ans: "throw away", exp: "Preventative request against discarding plastics directly into standard trash bins." },
+                { id: 16, type: "short", q: "We need to tidy our living room. -> We need to ________ ________ our living room. (2 words)", ans: "clean up", exp: "Tidying real estate parameters ahead of external visitors arriving." },
+                { id: 17, type: "short", q: "He returned his books to the bookshelf. -> He ________ ________ his books on the bookshelf. (2 words - Past Tense)", ans: "put away", exp: "Past activity restoring reference materials into assigned places." },
+                { id: 18, type: "short", q: "Remember to disconnect the iron before you leave. -> Remember to ________ ________ the iron. (2 words)", ans: "turn off", exp: "Crucial fire prevention safety step disconnecting continuous heating items." },
+                { id: 19, type: "short", q: "Can you increase the heat of the AC? -> Can you ________ ________ the air conditioner? (2 words)", ans: "turn up", exp: "Increasing target control outputs of standard climate apparatus units." },
+                { id: 20, type: "short", q: "She refused their offer to buy her house. -> She ________ ________ their offer. (2 words - Past Tense)", ans: "turned down", exp: "Past simple mapping for declining/refusing real estate proposals." }
+            ],
+            module2: [
+                // 10 Sentence Completions
+                { id: 21, type: "short", q: "If you leave the room, please ________ the fan.", ans: "turn off", exp: "Standard base command execution to optimize energy allocations." },
+                { id: 22, type: "short", q: "The garbage smells terrible; please throw ________ right now. (Use: 'it' + particle)", ans: "it away", exp: "Pronoun rule requires 'it' to sit perfectly split: 'throw it away'." },
+                { id: 23, type: "short", q: "Tom isn't home, but he will call ________ tonight. (Use: 'you' + particle)", ans: "you back", exp: "Target pronoun positioning split verification rule applies: 'call you back'." },
+                { id: 24, type: "short", q: "Every Friday afternoon, our teacher ________ homework for the weekend. (Present Simple)", ans: "hands out", exp: "Singular third person dynamic inflection matches 'our teacher hands out'." },
+                { id: 25, type: "short", q: "I can't study when the television is this loud. Please turn ________. (Use: 'it' + particle)", ans: "it down", exp: "Pronoun enforcement splits particle tracking metrics cleanly: 'turn it down'." },
+                { id: 26, type: "short", q: "Look at all this dust! We need to ________ this room immediately.", ans: "clean up", exp: "Infinitive phrasing pattern deployed following the auxiliary tracking 'need to'." },
+                { id: 27, type: "short", q: "When you finish playing video games, you must put ________. (Use: 'them' + particle)", ans: "them away", exp: "Plural object pronouns must reside directly within split spaces: 'put them away'." },
+                { id: 28, type: "short", q: "To open a new bank account, you need to ________ these documents.", ans: "fill out", exp: "Action indicating filling entry structures required for bank processing accounts." },
+                { id: 29, type: "short", q: "I accidentally ________ my old homework notes last week. (Past Tense)", ans: "threw out", exp: "Irregular past simple mapping adjustments for historical tracking bounds." },
+                { id: 30, type: "short", q: "It's very quiet in here. Can you ________ the stereo?", ans: "turn up", exp: "Request mapping to scale sonic properties upwards." }
+            ],
+            module3: [
+                // 10 Passage Completions (Split into 2 passages of 5 inputs each)
+                { id: 31, type: "passage1", block: 0 },
+                { id: 32, type: "passage2", block: 0 }
+            ]
+        };
+
+        // Complete accurate answers mapping keys for Passage 1 & 2
+        const passageAnswers = {
+            p1_1: "turn down", p1_2: "hand out", p1_3: "clean up", p1_4: "put away", p1_5: "turn off",
+            p2_1: "fill out",  p2_2: "cleaning up", p2_3: "throw away", p2_4: "call back", p2_5: "put away"
+        };
+
+        const passageExplanations = {
+            p1_1: "Lowering student volume down.",
+            p1_2: "Distributing new course books out.",
+            p1_3: "Tidying general layout floor parameters.",
+            p1_4: "Storing bags away inside lockers.",
+            p1_5: "Switching dynamic phone equipment sets off.",
+            p2_1: "Writing information fields out inside formal documents.",
+            p2_2: "Continuous gerund pattern required following past action tracking.",
+            p2_3: "Discarding old garbage properties out.",
+            p2_4: "Reconnecting missing communication lines back.",
+            p2_5: "Storing clothes elements away inside master closets."
+        };
+
+        // VIEW ENGINE CONTROLLER
+        function switchView(viewId) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo(0,0);
+            
+            if(viewId === 'lectureView') {
+                renderSlide();
+            }
+        }
+
+        function saveStudentInfo() {
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            
+            if(!name || !cls) {
+                alert("Please complete both info boxes to let the otter guide you properly! 🦦");
+                return;
+            }
+            currentUser.name = name;
+            currentUser.class = cls;
+            
+            document.getElementById('hubWelcome').innerText = `✨ Welcome, ${currentUser.name}! [${currentUser.class}]`;
+            switchView('hubView');
+        }
+
+        // SLIDES ENGINE
+        function renderSlide() {
+            const slide = slidesData[currentSlideIdx];
+            document.getElementById('slideContent').innerHTML = `<h3>${slide.title}</h3><br>${slide.html}`;
+            document.getElementById('slideIndicator').innerText = `${currentSlideIdx + 1} / ${slidesData.length}`;
+            
+            document.getElementById('prevSlideBtn').style.opacity = currentSlideIdx === 0 ? "0.3" : "1";
+            document.getElementById('nextSlideBtn').innerText = currentSlideIdx === slidesData.length - 1 ? "Finish Study 🎯" : "Next";
+        }
+
+        function changeSlide(direction) {
+            if(direction === 1 && currentSlideIdx === slidesData.length - 1) {
+                switchView('hubView');
+                return;
+            }
+            let target = currentSlideIdx + direction;
+            if(target >= 0 && target < slidesData.length) {
+                currentSlideIdx = target;
+                renderSlide();
+            }
+        }
+
+        // TESTING ENGINE GENERATOR
+        function startModule(modNum) {
+            activeModule = modNum;
+            userSelectedAnswers = {};
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = "";
+            
+            const titleMap = {
+                1: "🎯 Module 1: 10 MCQs & 10 Short Answers",
+                2: "✍️ Module 2: 10 Sentence Completion Exercises",
+                3: "📝 Module 3: 10 Passage Completion Exercises"
+            };
+            document.getElementById('moduleTitle').innerText = titleMap[modNum];
+            
+            activeQuestionsData = repository[`module${modNum}`];
+
+            if(modNum === 1 || modNum === 2) {
+                activeQuestionsData.forEach((item, index) => {
+                    const box = document.createElement('div');
+                    box.className = "ex-box";
+                    box.innerHTML = `<p><strong>Q${index + 1}.</strong> ${item.q}</p>`;
+                    
+                    if(item.type === 'mcq') {
+                        const optGrid = document.createElement('div');
+                        optGrid.className = "options-grid";
+                        item.options.forEach(opt => {
+                            const optBtn = document.createElement('button');
+                            optBtn.className = `option-btn btn_q_${item.id}`;
+                            optBtn.innerText = opt;
+                            optBtn.onclick = () => {
+                                document.querySelectorAll(`.btn_q_${item.id}`).forEach(b => b.classList.remove('selected'));
+                                optBtn.classList.add('selected');
+                                userSelectedAnswers[item.id] = opt;
+                            };
+                            optGrid.appendChild(optBtn);
+                        });
+                        box.appendChild(optGrid);
+                    } else {
+                        const input = document.createElement('input');
+                        input.type = "text";
+                        input.style.marginTop = "10px";
+                        input.placeholder = "Type phrasal verb answers here...";
+                        input.oninput = (e) => {
+                            userSelectedAnswers[item.id] = e.target.value.trim().toLowerCase();
+                        };
+                        box.appendChild(input);
+                    }
+                    container.appendChild(box);
+                });
+            } else if(modNum === 3) {
+                // Render Two Custom Text Passages
+                const p1Box = document.createElement('div');
+                p1Box.className = "ex-box";
+                p1Box.innerHTML = `<h3>Passage A: Hectic School Routines</h3><br>
+                <div class='passage-text'>
+                    Yesterday morning was very hectic at our school. When Mr. Green walked into the classroom, the students were making a lot of noise. He asked everyone to 
+                    <strong>(1)</strong> <input class='passage-input' id='p1_1' type='text'> their voices down. First, he reminded the class monitors to 
+                    <strong>(2)</strong> <input class='passage-input' id='p1_2' type='text'> the new textbooks to everyone. After that, he noticed that there were pieces of paper all over the floor, so he ordered us to 
+                    <strong>(3)</strong> <input class='passage-input' id='p1_3' type='text'> the classroom before starting the lesson. Some students had left their backpacks on the floor, so he told them to 
+                    <strong>(4)</strong> <input class='passage-input' id='p1_4' type='text'> their things in their lockers. During the lesson, a student’s phone started ringing. Mr. Green frowned and said, "You must 
+                    <strong>(5)</strong> <input class='passage-input' id='p1_5' type='text'> your electronic devices before class begins!"
+                </div>`;
+                
+                const p2Box = document.createElement('div');
+                p2Box.className = "ex-box";
+                p2Box.innerHTML = `<h3>Passage B: Apartment Relocation Task Force</h3><br>
+                <div class='passage-text'>
+                    Moving into my new apartment last week was an absolute adventure. When I first received the keys, the landlord handed me a long lease contract and asked me to 
+                    <strong>(6)</strong> <input class='passage-input' id='p2_1' type='text'> all the pages carefully with my signature. Once that was done, I walked into the living room. It was quite dirty, so my friends and I had to spend three hours 
+                    <strong>(7)</strong> <input class='passage-input' id='p2_2' type='text'> the dust and cobwebs. We found some old boxes left by the previous tenant, and we decided to 
+                    <strong>(8)</strong> <input class='passage-input' id='p2_3' type='text'> them because they were broken and useless. While we were working, my phone rang. It was the internet technician. I couldn't talk right then, so I told him I would 
+                    <strong>(9)</strong> <input class='passage-input' id='p2_4' type='text'> him in an hour. After we finished cleaning, it was time to unpack. I took my clothes out of the suitcases and 
+                    <strong>(10)</strong> <input class='passage-input' id='p2_5' type='text'> them in the closet.
+                </div>`;
+                
+                container.appendChild(p1Box);
+                container.appendChild(p2Box);
+            }
+            switchView('practiceView');
+        }
+
+        // EVALUATION LOGIC ENGINE
+        function submitPractice() {
+            let correctCount = 0;
+            let totalCount = 0;
+            let reportHTML = "";
+
+            if(activeModule === 1 || activeModule === 2) {
+                totalCount = activeQuestionsData.length;
+                activeQuestionsData.forEach((item, index) => {
+                    let uAns = userSelectedAnswers[item.id] || "";
+                    let isCorrect = uAns.toLowerCase() === item.ans.toLowerCase();
+                    if(isCorrect) correctCount++;
+
+                    reportHTML += `
+                    <div class="print-item">
+                        <p><strong>Question ${index+1}:</strong> ${item.q}</p>
+                        <p>Your Answer: <span style="color:${isCorrect?'green':'red'}">${uAns || '[Blank]'}</span></p>
+                        <p class="correct-ans">Correct Answer: ${item.ans}</p>
+                        <p><em>Explanation:</em> ${item.exp}</p>
+                    </div>`;
+                });
+            } else {
+                // Passage validation tracking loop
+                totalCount = 10;
+                let keys = Object.keys(passageAnswers);
+                keys.forEach((key, idx) => {
+                    let el = document.getElementById(key);
+                    let uAns = el ? el.value.trim().toLowerCase() : "";
+                    let cAns = passageAnswers[key];
+                    let isCorrect = uAns === cAns;
+                    if(isCorrect) correctCount++;
+
+                    reportHTML += `
+                    <div class="print-item">
+                        <p><strong>Passage Gap ${idx+1} (${key}):</strong></p>
+                        <p>Your Entry: <span style="color:${isCorrect?'green':'red'}">${uAns || '[Blank]'}</span></p>
+                        <p class="correct-ans">Correct Key: ${cAns}</p>
+                        <p><em>Explanation:</em> ${passageExplanations[key]}</p>
+                    </div>`;
+                });
+            }
+
+            // Save processing elements out to print wrapper layout nodes
+            document.getElementById('printContent').innerHTML = `
+                <p><strong>Student:</strong> ${currentUser.name} | <strong>Class:</strong> ${currentUser.class}</p>
+                <p><strong>Final Performance Score:</strong> ${correctCount} / ${totalCount}</p><br><hr><br>
+                ${reportHTML}
+            `;
+
+            // Trigger dynamic Otter presentation layer matching results thresholds
+            const scorePct = (correctCount / totalCount) * 100;
+            const otterSprite = document.getElementById('otterSprite');
+            const otterPraise = document.getElementById('otterPraise');
+            
+            document.getElementById('scoreHeading').innerText = `Score: ${correctCount} / ${totalCount}`;
+            document.getElementById('resultUserMeta').innerText = `Great attempt, ${currentUser.name}!`;
+
+            if(scorePct === 100) {
+                otterSprite.innerText = "🦦👑";
+                otterSprite.className = "otter-emoji otter-dance";
+                otterPraise.innerText = "Wow! Absolute Perfection! The Phrasal Verb Otter crowns you as a Master Linguist! Superb parsing execution!";
+            } else if(scorePct >= 70) {
+                otterSprite.innerText = "🦦✨";
+                otterSprite.className = "otter-emoji otter-dance";
+                otterPraise.innerText = "Fantastic job! Your phrasal verb connections are incredibly strong. The otter is dancing happily with you!";
+            } else if(scorePct >= 40) {
+                otterSprite.innerText = "🦦🤔";
+                otterSprite.className = "otter-emoji otter-think";
+                otterPraise.innerText = "Not bad! You possess fundamental control parameters, but some particle positions or split pronoun layouts need reviewing. Keep grinding!";
+            } else {
+                otterSprite.innerText = "🦦😭";
+                otterSprite.className = "otter-emoji otter-cry";
+                otterPraise.innerText = "Oh no! The phrasal verb particles got a bit tangled up. Do not panic—hit the study slides again, review the printable answer keys, and try again!";
+            }
+
+            switchView('resultView');
+        }
+
+        function printResults() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
